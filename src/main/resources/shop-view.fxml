@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ui.ShopController">
+
+    <center>
+        <TabPane fx:id="tabPane">
+
+            <!-- TAB PRODUSE (1–4) -->
+            <tabs>
+                <Tab text="Produse">
+                    <BorderPane>
+                        <!-- sus: formular + butoane -->
+                        <top>
+                            <VBox spacing="10">
+                                <padding>
+                                    <Insets top="10" right="10" bottom="10" left="10"/>
+                                </padding>
+                                <children>
+                                    <HBox spacing="10">
+                                        <children>
+                                            <Label text="Categorie:"/>
+                                            <TextField fx:id="txtProdCategorie" prefWidth="120"/>
+
+                                            <Label text="Nume:"/>
+                                            <TextField fx:id="txtProdNume" prefWidth="150"/>
+
+                                            <Label text="Preț:"/>
+                                            <TextField fx:id="txtProdPret" prefWidth="60"/>
+                                        </children>
+                                    </HBox>
+
+                                    <HBox spacing="10">
+                                        <children>
+                                            <Button text="Adaugă produs" onAction="#onAdaugaProdus"/>
+                                            <Button text="Actualizează produs selectat" onAction="#onUpdateProdus"/>
+                                            <Button text="Șterge produs selectat" onAction="#onStergeProdus"/>
+                                            <Button text="Reîncarcă lista" onAction="#onReloadProduse"/>
+                                        </children>
+                                    </HBox>
+
+                                    <HBox spacing="10">
+                                        <children>
+                                            <Label text="Filtru categorie:"/>
+                                            <TextField fx:id="txtFiltruCategorie" prefWidth="150"/>
+                                            <Button text="Filtrează" onAction="#onFiltreazaProduse"/>
+                                            <Button text="Resetează filtru" onAction="#onReseteazaFiltruProduse"/>
+                                        </children>
+                                    </HBox>
+                                </children>
+                            </VBox>
+                        </top>
+
+                        <!-- centru: tabel produse -->
+                        <center>
+                            <TableView fx:id="tableProduse">
+                                <columns>
+                                    <TableColumn fx:id="colProdId" text="ID" prefWidth="50"/>
+                                    <TableColumn fx:id="colProdCategorie" text="Categorie" prefWidth="150"/>
+                                    <TableColumn fx:id="colProdNume" text="Nume" prefWidth="200"/>
+                                    <TableColumn fx:id="colProdPret" text="Preț" prefWidth="80"/>
+                                </columns>
+                            </TableView>
+                        </center>
+                    </BorderPane>
+                </Tab>
+
+                <!-- TAB COMENZI (5–8) -->
+                <Tab text="Comenzi">
+                    <BorderPane>
+                        <top>
+                            <VBox spacing="10">
+                                <padding>
+                                    <Insets top="10" right="10" bottom="10" left="10"/>
+                                </padding>
+                                <children>
+                                    <HBox spacing="10">
+                                        <children>
+                                            <Label text="ID comandă:"/>
+                                            <TextField fx:id="txtCmdId" prefWidth="60"/>
+
+                                            <Label text="ID-uri produse (virgule):"/>
+                                            <TextField fx:id="txtCmdProduse" prefWidth="200"/>
+
+                                            <Label text="Data livrare (yyyy-MM-dd):"/>
+                                            <TextField fx:id="txtCmdData" prefWidth="120"/>
+                                        </children>
+                                    </HBox>
+
+                                    <HBox spacing="10">
+                                        <children>
+                                            <Button text="Creează" onAction="#onAdaugaComanda"/> <!--afiseaza un buton, daca utilizatorul da click pe el apeleaza metoda onAdaugaComanda() din Controller-->
+                                            <Button text="Actualizează comandă selectată" onAction="#onUpdateComanda"/>
+                                            <Button text="Șterge comandă selectată" onAction="#onStergeComanda"/>
+                                            <Button text="Reîncarcă lista" onAction="#onReloadComenzi"/>
+                                        </children>
+                                    </HBox>
+                                </children>
+                            </VBox>
+                        </top>
+
+                        <center>
+                            <TableView fx:id="tableComenzi">
+                                <columns>
+                                    <TableColumn fx:id="colCmdId" text="ID" prefWidth="50"/>
+                                    <TableColumn fx:id="colCmdData" text="Data livrare" prefWidth="120"/>
+                                    <TableColumn fx:id="colCmdNrProduse" text="Nr. produse" prefWidth="100"/>
+                                    <TableColumn fx:id="colCmdProduse" text="Produse" prefWidth="300"/>
+                                </columns>
+                            </TableView>
+                        </center>
+                    </BorderPane>
+                </Tab>
+
+                <!-- TAB RAPOARTE (9) -->
+                <Tab text="Rapoarte">
+                    <BorderPane>
+                        <top>
+                            <VBox spacing="10">
+                                <padding>
+                                    <Insets top="10" right="10" bottom="10" left="10"/>
+                                </padding>
+                                <children>
+                                    <Label text="Rapoarte (Problema 4)"/>
+                                    <HBox spacing="10">
+                                        <children>
+                                            <Button text="1) Nr. produse pe categorie" onAction="#onRaportProdusePeCategorie"/>
+                                            <Button text="2) Încăsări pe lună" onAction="#onRaportIncasariPeLuna"/>
+                                            <Button text="3) Produse după încăsări" onAction="#onRaportProduseDupaIncasari"/>
+                                        </children>
+                                    </HBox>
+                                </children>
+                            </VBox>
+                        </top>
+
+                        <center>
+                            <TextArea fx:id="txtRaport" editable="false" wrapText="true"/>
+                        </center>
+                    </BorderPane>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </center>
+
+    <bottom>
+        <HBox spacing="10">
+            <padding>
+                <Insets top="5" right="10" bottom="5" left="10"/>
+            </padding>
+            <children>
+                <Button text="Închide aplicația" onAction="#onInchideAplicatia"/>
+            </children>
+        </HBox>
+    </bottom>
+
+</BorderPane>
