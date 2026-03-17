@@ -18,11 +18,12 @@ public class Settings
 //   }
 
     public Settings(String filename) throws Exception {
-        // caută fișierul în src/main/resources
         InputStream in = getClass().getClassLoader().getResourceAsStream(filename);
+
         if (in == null) {
-            throw new RuntimeException("Nu am găsit fișierul de settings: " + filename);
+            in = new java.io.FileInputStream(filename);
         }
+
         properties.load(in);
     }
 
@@ -40,7 +41,7 @@ public class Settings
     }
 
     public String getOrdersBinaryFile() {
-        return properties.getProperty("Orders", "comenzi.bin").trim();
+        return properties.getProperty("OrdersBinary", "comenzi.bin").trim();
     }
 
     public String getDbUrl() {
